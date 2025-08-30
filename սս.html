@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Սուրեն & Տաթև — Հարսանիքի հրավիրատոմս</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background: linear-gradient(135deg, #fdfcfb, #e2d1c3);
+      color: #4b3832;
+      text-align: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    header {
+      padding: 50px 20px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .names {
+      font-size: 3em;
+      font-weight: bold;
+      background: linear-gradient(to right, #c19a6b, #e0c097);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: slideIn 2s ease;
+    }
+
+    .date {
+      font-size: 1.5em;
+      margin-top: 20px;
+      color: #a97155;
+      animation: fadeInUp 2s ease;
+    }
+
+    .countdown {
+      font-size: 2em;
+      margin-top: 30px;
+      font-weight: bold;
+      color: #b8860b;
+      animation: pulse 2s infinite;
+    }
+
+    .gallery {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .gallery img {
+      width: 250px;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      transition: transform 0.5s, box-shadow 0.5s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05) rotate(-2deg);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+    }
+
+    footer {
+      margin-top: 50px;
+      padding: 20px;
+      font-size: 1.2em;
+      color: #5c4033;
+    }
+
+    /* Small floating flower decorations */
+    .flower {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Cherry_blossom_icon.png/40px-Cherry_blossom_icon.png') no-repeat center/contain;
+      opacity: 0.8;
+      animation: float 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Sparkle decorations */
+    .sparkle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: radial-gradient(circle, #fff, rgba(255,255,255,0));
+      border-radius: 50%;
+      opacity: 0.8;
+      pointer-events: none;
+      animation: sparkleMove linear infinite;
+    }
+
+    @keyframes sparkleMove {
+      0% { transform: translateY(0) translateX(0) scale(1); opacity: 0.8; }
+      50% { transform: translateY(-20px) translateX(10px) scale(1.3); opacity: 0.5; }
+      100% { transform: translateY(-40px) translateX(-10px) scale(1); opacity: 0.8; }
+    }
+
+    @keyframes float {
+      0%, 100% {transform: translateY(0);}
+      50% {transform: translateY(-20px);}
+    }
+
+    @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+    @keyframes slideIn { from {transform: translateY(-50px); opacity: 0;} to {transform: translateY(0); opacity: 1;} }
+    @keyframes fadeInUp { from {transform: translateY(50px); opacity: 0;} to {transform: translateY(0); opacity: 1;} }
+    @keyframes pulse { 0%, 100% {transform: scale(1);} 50% {transform: scale(1.1);} }
+
+    /* Play button styling */
+    #play-music {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 999;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      background-color: #c19a6b;
+      border: none;
+      border-radius: 5px;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="names">Սուրեն ❤ Տաթև</div>
+    <div class="date">📅 2029 թ. օգոստոսի 13-ին</div>
+    <div class="countdown" id="countdown"></div>
+  </header>
+
+  <!-- Նկարների հատված -->
+  <section class="gallery">
+    <img src="suren-tatev1.jpg" alt="Սուրեն և Տաթև 1">
+    <img src="suren-tatev2.jpg" alt="Սուրեն և Տաթև 2">
+    <img src="suren-tatev3.jpg" alt="Սուրեն և Տաթև 3">
+  </section>
+
+  <!-- Երաժշտություն կոճակով -->
+  <button id="play-music">Նվագարկել երգը 🎵</button>
+  <audio id="wedding-music" loop>
+    <source src="wedding-song.mp3" type="audio/mpeg">
+    Ձեր դիտարկիչը չի աջակցում աուդիո թեգը.
+  </audio>
+
+  <footer>
+    Սիրով՝ Սուրեն և Տաթև ✨
+	canotacel enq ogostosi 13 in lranuma 3rd tarin havanelusss 1 in handipumy exel e Marjani xanutum shat patahakan i love you , ես քեզ սիրում եմ , я тебя люблю
+  </footer>
+
+  <script>
+    // Countdown timer
+    const weddingDate = new Date("Aug 13, 2029 00:00:00").getTime();
+    const timer = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = weddingDate - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("countdown").innerHTML =
+        days + " օր · " + hours + " ժ · " + minutes + " ր · " + seconds + " վ";
+
+      if (distance < 0) {
+        clearInterval(timer);
+        document.getElementById("countdown").innerHTML = "💍 Մեր օրը եկել է!";
+      }
+    }, 1000);
+
+    // Add floating flowers
+    const flowerCount = 12;
+    for (let i = 0; i < flowerCount; i++) {
+      const f = document.createElement('div');
+      f.className = 'flower';
+      f.style.left = Math.random() * 100 + 'vw';
+      f.style.top = Math.random() * 80 + 'vh';
+      f.style.animationDuration = (4 + Math.random() * 4) + 's';
+      f.style.transform = `rotate(${Math.random() * 360}deg)`;
+      document.body.appendChild(f);
+    }
+
+    // Add sparkles
+    const sparkleCount = 40;
+    for (let i = 0; i < sparkleCount; i++) {
+      const s = document.createElement('div');
+      s.className = 'sparkle';
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.top = Math.random() * 100 + 'vh';
+      s.style.animationDuration = (3 + Math.random() * 3) + 's';
+      s.style.transform = `scale(${0.5 + Math.random()})`;
+      document.body.appendChild(s);
+    }
+
+    // Music play button
+    const music = document.getElementById('wedding-music');
+    const playBtn = document.getElementById('play-music');
+
+    playBtn.addEventListener('click', () => {
+      if(music.paused){
+        music.play();
+        playBtn.innerText = "Կանգնեցնել երգը ⏸️";
+      } else {
+        music.pause();
+        playBtn.innerText = "Նվագարկել երգը 🎵";
+      }
+    });
+  </script>
+</body>
+</html>
